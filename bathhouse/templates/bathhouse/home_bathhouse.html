@@ -1,0 +1,210 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Русская баня — тёплый отдых для души и тела</title>
+    <meta name="description"
+          content="Настоящая русская баня: жаркая парная, аромат дерева и время, которое принадлежит только вам. Свяжитесь с нами, чтобы узнать о свободном времени.">
+    <meta name="theme-color" content="#211914">
+    <!-- Шрифты: Playfair Display (заголовки), Manrope (текст). Позже можно разместить локально. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Playfair+Display:wght@500;700&display=swap&subset=cyrillic"
+          rel="stylesheet">
+    {#  <link rel="stylesheet" href="{% static 'css/bathhouse.css' %}">#}
+    <link rel="stylesheet" href="{% static 'css/bathhouse.css' %}?v={% now 'U' %}">
+    <!-- TODO: favicon добавить, когда появится файл (static/img/favicon.ico) -->
+</head>
+<body>
+
+<!-- ===== БЛОК 1. ШАПКА ===== -->
+<header class="header" id="top">
+    <div class="header__inner">
+        <a class="logo" href="#top" aria-label="Русская баня — на главную">
+            <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 3c3 4-3 6 0 10m-7-8c2 3-2 5 0 8m14-8c2 3-2 5 0 8" fill="none" stroke="currentColor"
+                      stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M4 18h24v4H4zm3 4h18v6H7z" fill="currentColor"/>
+            </svg>
+            <span class="logo__text">БАНЯ В ЛАИШЕВО</span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Основная навигация">
+            <ul class="nav__list">
+                <li><a href="#top">Главная</a></li>
+                <li><a href="#about">О бане</a></li>
+                <li><a href="#atmosphere">Атмосфера</a></li>
+                <li><a href="#services">Услуги и цены</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+            <div class="nav__mobile-cta">
+                <a class="phone" href="#contacts">Телефон — скоро здесь</a>
+                <a class="btn btn--primary" href="#booking">Забронировать</a>
+            </div>
+        </nav>
+        <div class="header__actions">
+            <!-- TODO: подставить настоящий номер и tel: ссылку -->
+            <a class="phone" href="tel:+79393169666">+7 (939) 316-96-66</a>
+            <a class="btn btn--primary btn--sm" href="#booking">Забронировать</a>
+        </div>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false"
+                aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<main>
+    <!-- ===== БЛОК 2. HERO ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+        <!-- Фото: bathhouse/static/img/hero-bathhouse.jpg. Пока файла нет — виден градиент-заглушка. -->
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="hero__steam" aria-hidden="true">
+            <span class="steam steam--1"></span><span class="steam steam--2"></span>
+            <span class="steam steam--3"></span><span class="steam steam--4"></span>
+        </div>
+        <div class="container hero__content">
+            <p class="hero__eyebrow">МЕСТО ГДЕ МОЖНО ВЫДОХНУТЬ</p>
+            <h1 class="hero__title" id="hero-title">Дровяная баня</h1>
+            <p class="hero__subtitle">
+                ✦ Тепло настоящего дерева 🔥 Жар живого огня
+            </p>
+            <p class="hero__lead">
+                🪵 Сосновые брёвна с сохранённой корой, 🪨 натуральная глиняная отделка и жар дровяной печи.
+                <br>🏡На приватной территории в фруктовом саду, туристического городка Лаишево.
+            </p>
+            <div class="hero__buttons">
+                <a class="btn btn--primary" href="#booking">Забронировать</a>
+                <a class="btn btn--ghost" href="#about">Познакомиться с баней</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 3. ЗНАКОМСТВО ===== -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+        <div class="container about__grid">
+            <div class="about__text reveal">
+                <h2 id="about-title">Баня — это больше, чем просто парная</h2>
+                <p>Это возможность замедлиться, отдохнуть от привычного ритма и провести время в приятной атмосфере.
+                    Тепло, спокойствие и простые радости настоящего банного отдыха.</p>
+            </div>
+            <!-- Фото: заменить блок на <img src="{% static 'img/about.jpg' %}" alt="..."> -->
+            <figure class="photo photo--tall reveal" role="img"
+                    aria-label="Здесь будет фотография бани снаружи или интерьера">
+                <figcaption>Фото: баня в общем плане<br><small>static/img/about.jpg</small></figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 4. АТМОСФЕРА ===== -->
+    <section class="section section--dark" id="atmosphere" aria-labelledby="atmo-title">
+        <div class="container">
+            <h2 id="atmo-title" class="section__title">Всё для настоящего банного отдыха</h2>
+            <div class="cards">
+                <article class="card reveal">
+                    <div class="card__img card__img--1" aria-hidden="true"></div>
+                    <h3>Жаркая парная</h3>
+                    <p>Место, где начинается настоящий банный отдых.</p></article>
+                <article class="card reveal">
+                    <div class="card__img card__img--2" aria-hidden="true"></div>
+                    <h3>Уютная атмосфера</h3>
+                    <p>Тепло натурального дерева и возможность расслабиться.</p></article>
+                <article class="card reveal">
+                    <div class="card__img card__img--3" aria-hidden="true"></div>
+                    <h3>Время для себя</h3>
+                    <p>Возможность отвлечься от повседневных забот.</p></article>
+                <article class="card reveal">
+                    <div class="card__img card__img--4" aria-hidden="true"></div>
+                    <h3>Отдых в хорошей компании</h3>
+                    <p>Возможность провести время с близкими.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 5. ГАЛЕРЕЯ ===== -->
+    <section class="section" id="gallery" aria-labelledby="gal-title">
+        <div class="container">
+            <h2 id="gal-title" class="section__title">Загляните внутрь</h2>
+            <!-- Lightbox: позже достаточно повесить обработчик на .gallery__item[data-full] -->
+            <div class="gallery">
+                <a class="gallery__item gallery__item--wide" href="#gallery" data-full=""><span>Внешний вид бани</span></a>
+                <a class="gallery__item" href="#gallery" data-full=""><span>Парная</span></a>
+                <a class="gallery__item" href="#gallery" data-full=""><span>Зона отдыха</span></a>
+                <a class="gallery__item gallery__item--wide" href="#gallery" data-full=""><span>Детали интерьера</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 6. УСЛУГИ И ЦЕНЫ ===== -->
+    <section class="section section--dark" id="services" aria-labelledby="serv-title">
+        <div class="container">
+            <h2 id="serv-title" class="section__title">Банный отдых</h2>
+            <div class="services">
+                <!-- TODO: заполнить после подтверждения владельцем -->
+                <div class="service reveal"><h3>Стоимость аренды</h3>
+                    <p class="todo">Будет указана позже</p></div>
+                <div class="service reveal"><h3>Продолжительность посещения</h3>
+                    <p class="todo">Будет указана позже</p></div>
+                <div class="service reveal"><h3>Дополнительные услуги</h3>
+                    <p class="todo">Будут указаны позже</p></div>
+                <div class="service reveal"><h3>Условия бронирования</h3>
+                    <p class="todo">Будут указаны позже</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 7. БРОНИРОВАНИЕ ===== -->
+    <section class="section booking" id="booking" aria-labelledby="book-title">
+        <div class="container booking__box reveal">
+            <h2 id="book-title">Пора запланировать отдых</h2>
+            <p>Хотите провести время в настоящей бане? Свяжитесь с нами, чтобы узнать о свободном времени и условиях
+                посещения.</p>
+            <!-- TODO: заменить на форму или ссылку на бронирование -->
+            <a class="btn btn--primary btn--lg" href="#contacts">Связаться и забронировать</a>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 8. КОНТАКТЫ ===== -->
+    <section class="section section--dark" id="contacts" aria-labelledby="cont-title">
+        <div class="container contacts">
+            <div>
+                <h2 id="cont-title">Будем рады видеть вас</h2>
+                <dl class="contacts__list">
+                    <dt>Телефон</dt>
+                    <dd class="todo">будет указан</dd>
+                    <dt>Telegram</dt>
+                    <dd class="todo">будет указан</dd>
+                    <dt>WhatsApp</dt>
+                    <dd class="todo">будет указан</dd>
+                    <dt>Адрес</dt>
+                    <dd class="todo">будет указан</dd>
+                    <dt>Режим работы</dt>
+                    <dd class="todo">будет указан</dd>
+                </dl>
+            </div>
+            <!-- TODO: встроить карту (iframe) -->
+            <div class="map" role="img" aria-label="Здесь будет карта"><span>Карта</span></div>
+        </div>
+    </section>
+</main>
+
+<!-- ===== ПОДВАЛ ===== -->
+<footer class="footer">
+    <div class="container footer__inner">
+        <strong class="logo__text">РУССКАЯ БАНЯ</strong>
+        <nav aria-label="Навигация в подвале">
+            <ul>
+                <li><a href="#top">Главная</a></li>
+                <li><a href="#about">О бане</a></li>
+                <li><a href="#atmosphere">Атмосфера</a></li>
+                <li><a href="#services">Услуги и цены</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        <small>© Русская баня</small>
+    </div>
+</footer>
+
+<script src="{% static 'js/bathhouse.js' %}" defer></script>
+</body>
+</html>

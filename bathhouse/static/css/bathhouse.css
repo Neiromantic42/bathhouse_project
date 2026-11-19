@@ -1,0 +1,761 @@
+/* ===== Переменные: меняйте здесь ===== */
+:root {
+    /* === ЦВЕТОВАЯ ПАЛИТРА === */
+    --c-dark: #211914; /* Глубокий тёмно-коричневый (основной фон сайта) */
+    --c-brown: #38271D; /* Тёмный шоколад (фон карточек, блоков и подложек) */
+    --c-wood: #65442E; /* Древесный коричневый (рамки, разделители, второстепенные элементы) */
+    --c-amber: #C58A48; /* Тёплый янтарный / золотистый (акценты, кнопки, ссылки) */
+    --c-linen: #E9DFD0; /* Светлый льняной / бежевый (светлые блоки или фон) */
+    --c-text: #F5F0E8; /* Молочно-белый (основной цвет текста на тёмном фоне) */
+    --c-muted: #A99B89; /* Приглушённый серо-бежевый (второстепенный текст, подписи, описания) */
+
+    /* === ШРИФТЫ === */
+    --f-head: "Cormorant Garamond", Georgia, serif; /* Шрифт с засечками для заголовков */
+    --f-body: "Manrope", system-ui, sans-serif; /* Читаемый шрифт без засечек для основного текста */
+
+    /* === РАЗМЕРЫ И ОТСТУПЫ === */
+    --header-h: 76px; /* Фиксированная высота шапки сайта (header) */
+    --radius: 6px; /* Стандартное скругление углов (у кнопок, карточек, полей) */
+    --gap: clamp(1rem, 3vw, 2rem); /* Адаптивный отступ между элементами сетки (от 16px до 32px) */
+    --section-pad: clamp(4rem, 9vw, 7.5rem); /* Адаптивные внутренние отступы сверху и снизу у секций (от 64px до 120px) */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h)
+}
+
+body {
+    font-family: var(--f-body);
+    background: var(--c-dark);
+    color: var(--c-text);
+    line-height: 1.65;
+    overflow-x: hidden
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+ul {
+    list-style: none;
+    padding: 0
+}
+
+:focus-visible {
+    outline: 2px solid var(--c-amber);
+    outline-offset: 3px
+}
+
+h1, h2, h3 {
+    font-family: var(--f-head);
+    font-weight: 700;
+    line-height: 1.15
+}
+
+h2 {
+    font-size: clamp(1.9rem, 4vw, 3rem)
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 500
+}
+
+.container {
+    width: min(1160px, 100% - 2.5rem);
+    margin-inline: auto
+}
+
+/* ===== Кнопки ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: .7rem 1.7rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    border: 1.5px solid transparent;
+    transition: background .25s, color .25s, border-color .25s
+}
+
+.btn--primary {
+    background: var(--c-amber);
+    color: var(--c-dark)
+}
+
+.btn--primary:hover {
+    background: var(--c-linen)
+}
+
+.btn--ghost {
+    border-color: rgba(245, 240, 232, .55)
+}
+
+.btn--ghost:hover {
+    border-color: var(--c-amber);
+    color: var(--c-amber)
+}
+
+.btn--sm {
+    min-height: 42px;
+    padding: .45rem 1.2rem
+}
+
+.btn--lg {
+    font-size: 1.1rem;
+    padding: .9rem 2.2rem
+}
+
+/* ===== Шапка ===== */
+.header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--header-h);
+    transition: background .3s, box-shadow .3s
+}
+
+.header.is-scrolled, .header.is-open {
+    background: rgba(33, 25, 20, .94);
+    box-shadow: 0 1px 0 rgba(197, 138, 72, .25)
+}
+
+.header__inner {
+    height: 100%;
+    width: min(1280px, 100% - 2.5rem);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--c-amber)
+}
+
+.logo__mark {
+    width: 30px;
+    height: 30px
+}
+
+.logo__text {
+    font-family: var(--f-head);
+    font-weight: 700;
+    letter-spacing: .12em;
+    font-size: 1.05rem;
+    color: var(--c-text)
+}
+
+.nav__list {
+    display: flex;
+    gap: 1.6rem;
+    font-size: .95rem
+}
+
+.nav__list a {
+    padding: .4rem 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s, color .2s
+}
+
+.nav__list a:hover {
+    color: var(--c-amber);
+    border-color: var(--c-amber)
+}
+
+.nav__mobile-cta {
+    display: none
+}
+
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem
+}
+
+.phone {
+    font-weight: 600;
+    white-space: nowrap
+}
+
+.burger {
+    display: none;
+    width: 48px;
+    height: 48px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px
+}
+
+.burger span {
+    width: 26px;
+    height: 2px;
+    background: var(--c-text);
+    transition: transform .3s, opacity .3s
+}
+
+.burger[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg)
+}
+
+.burger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0
+}
+
+.burger[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg)
+}
+
+/* ===== Hero ===== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: calc(var(--header-h) + 2rem) 0 4rem;
+    overflow: hidden;
+    isolation: isolate
+}
+
+.hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    /* Слои: затемнение, фото (если файла нет — пропускается), градиент-заглушка */
+    background: linear-gradient(
+            180deg,
+            rgba(33, 25, 20, .0) 0%,
+            rgba(33, 25, 20, .0) 45%,
+            rgba(33, 25, 20, .0) 100%
+    ),
+        /* Настройка заднего фона головного блока */ url("../img/hero-bathhouse.jpg") center center / 100% auto no-repeat,
+    radial-gradient(
+            ellipse at 70% 40%,
+            var(--c-wood) 0%,
+            var(--c-brown) 45%,
+            var(--c-dark) 100%)
+}
+
+.hero__steam {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden
+}
+
+.steam {
+    position: absolute;
+    bottom: -25%;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 50%;
+    opacity: 0;
+    filter: blur(40px);
+    background: radial-gradient(circle, rgba(245, 240, 232, .22), rgba(245, 240, 232, 0) 65%);
+    animation: steam 22s ease-in-out infinite;
+    will-change: transform, opacity
+}
+
+.steam--1 {
+    left: -15%
+}
+
+.steam--2 {
+    left: 25%;
+    animation-duration: 28s;
+    animation-delay: -9s
+}
+
+.steam--3 {
+    left: 55%;
+    animation-duration: 25s;
+    animation-delay: -16s
+}
+
+.steam--4 {
+    left: 80%;
+    animation-duration: 31s;
+    animation-delay: -4s
+}
+
+@keyframes steam {
+    0% {
+        transform: translate(0, 0) scale(.8);
+        opacity: 0
+    }
+    25% {
+        opacity: .8
+    }
+    60% {
+        transform: translate(8vw, -45vh) scale(1.15);
+        opacity: .5
+    }
+    100% {
+        transform: translate(-6vw, -85vh) scale(1.4);
+        opacity: 0
+    }
+}
+
+.hero__content {
+    max-width: 820px;
+    margin-inline: 0 auto;
+    margin-left: max(1.25rem, calc((100% - 1160px) / 2))
+}
+
+/* ===== Настройка надписи над главным заголовком ===== */
+.hero__eyebrow {
+    color: var(--c-amber); /* Цвет текста */
+    letter-spacing: .22em; /* Расстояние между буквами */
+    font-size: .82rem; /* Размер шрифта */
+    font-weight: 600; /* Толщина шрифта */
+    margin-bottom: 1.8rem; /* Отступ снизу до заголовка */
+}
+
+.hero__title {
+    font-size: clamp(2.4rem, 6.2vw, 4.9rem);
+    margin-bottom: 1rem;
+    text-wrap: balance
+}
+
+.hero__lead {
+    max-width: 600px;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    color: var(--c-linen);
+    margin-bottom: 2rem
+}
+
+.hero__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem
+}
+
+
+/* ===== Секции ===== */
+.section {
+    padding: var(--section-pad) 0
+}
+
+.section--dark {
+    background: var(--c-brown)
+}
+
+.section__title {
+    margin-bottom: 2.5rem
+}
+
+.about__grid {
+    display: grid;
+    grid-template-columns:1fr 1.15fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center
+}
+
+.about__text h2 {
+    margin-bottom: 1.4rem
+}
+
+.about__text p {
+    color: var(--c-linen);
+    font-size: 1.15rem;
+    max-width: 34em
+}
+
+/* Заглушки фото */
+.photo, .gallery__item, .map, .card__img {
+    background: linear-gradient(135deg, var(--c-wood), var(--c-brown) 60%, var(--c-dark));
+    border: 1px dashed rgba(197, 138, 72, .45);
+    border-radius: var(--radius);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: var(--c-muted);
+    padding: 1rem
+}
+
+.photo {
+    margin: 0
+}
+
+.photo--tall {
+    aspect-ratio: 4/5;
+    max-height: 640px;
+    width: 100%
+}
+
+.photo small {
+    opacity: .7
+}
+
+/* Карточки */
+.cards {
+    display: grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap: var(--gap)
+}
+
+.card h3 {
+    margin: 1rem 0 .4rem
+}
+
+.card p {
+    color: var(--c-muted)
+}
+
+.card__img {
+    aspect-ratio: 4/3
+}
+
+.card__img--2 {
+    background: linear-gradient(135deg, var(--c-amber), var(--c-wood) 70%)
+}
+
+.card__img--3 {
+    background: linear-gradient(135deg, var(--c-muted), var(--c-wood) 80%)
+}
+
+/* Галерея */
+.gallery {
+    display: grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap: var(--gap)
+}
+
+.gallery__item {
+    min-height: 240px;
+    transition: border-color .25s
+}
+
+.gallery__item:hover {
+    border-color: var(--c-amber);
+    color: var(--c-linen)
+}
+
+.gallery__item--wide {
+    grid-column: span 2
+}
+
+/* Услуги */
+.services {
+    display: grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--gap)
+}
+
+.service {
+    padding: 1.6rem;
+    border: 1px solid rgba(197, 138, 72, .35);
+    border-radius: var(--radius);
+    background: rgba(33, 25, 20, .35)
+}
+
+.todo {
+    color: var(--c-muted);
+    font-style: italic;
+    margin-top: .5rem
+}
+
+/* Бронирование */
+.booking {
+    background: linear-gradient(135deg, var(--c-wood), var(--c-brown))
+}
+
+.booking__box {
+    max-width: 760px;
+    text-align: center
+}
+
+.booking__box h2 {
+    margin-bottom: 1rem
+}
+
+.booking__box p {
+    color: var(--c-linen);
+    margin-bottom: 2rem;
+    font-size: 1.1rem
+}
+
+/* Контакты */
+.contacts {
+    display: grid;
+    grid-template-columns:1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start
+}
+
+.contacts h2 {
+    margin-bottom: 1.5rem
+}
+
+.contacts__list {
+    display: grid;
+    grid-template-columns:auto 1fr;
+    gap: .7rem 1.5rem
+}
+
+.contacts__list dt {
+    color: var(--c-amber);
+    font-weight: 600
+}
+
+.contacts__list dd {
+    margin: 0
+}
+
+.map {
+    min-height: 300px;
+    height: 100%
+}
+
+/* Подвал */
+.footer {
+    background: var(--c-dark);
+    padding: 2.5rem 0;
+    border-top: 1px solid rgba(197, 138, 72, .25)
+}
+
+.footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    align-items: center;
+    justify-content: space-between
+}
+
+.footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.4rem;
+    color: var(--c-muted)
+}
+
+.footer a:hover {
+    color: var(--c-amber)
+}
+
+.footer small {
+    color: var(--c-muted)
+}
+
+/* Появление секций */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s, transform .7s
+}
+
+.js .reveal.is-visible {
+    opacity: 1;
+    transform: none
+}
+
+/* ===== Планшет и телефон ===== */
+@media (max-width: 960px) {
+    .header__actions {
+        display: none
+    }
+
+    .burger {
+        display: flex
+    }
+
+    .nav {
+        position: fixed;
+        inset: var(--header-h) 0 auto 0;
+        background: rgba(33, 25, 20, .97);
+        padding: 1rem 1.25rem 1.8rem;
+        display: none;
+        max-height: calc(100vh - var(--header-h));
+        overflow-y: auto
+    }
+
+    .nav.is-open {
+        display: block
+    }
+
+    .nav__list {
+        flex-direction: column;
+        gap: 0
+    }
+
+    .nav__list a {
+        display: block;
+        padding: .9rem 0;
+        border-bottom: 1px solid rgba(169, 155, 137, .2);
+        font-size: 1.05rem
+    }
+
+    .nav__mobile-cta {
+        display: grid;
+        gap: 1rem;
+        margin-top: 1.4rem
+    }
+
+    .about__grid, .contacts {
+        grid-template-columns:1fr
+    }
+
+    .photo--tall {
+        aspect-ratio: 4/3
+    }
+}
+
+/* ==========================================================================
+   АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА (экраны шириной до 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+
+    /* Подзаголовок на главном экране */
+    .hero__subtitle {
+        font-size: 1.1rem; /* Уменьшаем размер текста до ~17.6px */
+        font-weight: 600; /* Делаем шрифт полужирным для лучшей читаемости */
+        color: #ffffff; /* Задаём чистый белый цвет для высокого контраста */
+    }
+
+    .hero__lead {
+        font-family: var(--f-body);
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #ffffff;
+    }
+
+    /* Надзаголовок (мелкая подпись над главным заголовком) */
+    .hero__eyebrow {
+        font-size: 1.1rem; /* Размер текста ~17.6px */
+        margin-top: -2rem; /* Сдвигаем элемент вверх на ~48px (отрицательный отступ) */
+    }
+
+    /* Фоновое изображение и слои градиентов на главном экране */
+    .hero__bg {
+        /* Настройка размеров для трёх фоновых слоёв:
+           1-й и 3-й (обычно затемняющие градиенты) растягиваются на 100%,
+           2-й (сама картинка) увеличивается по ширине до 190%, чтобы не сжиматься */
+        background-size: 100% 100%, 190% auto, 100% 100%;
+        /* Позиционирование слоёв: градиенты по центру, фоновое фото смещено чуть вправо (60%) */
+        background-position: center center, 60% center, center center;
+    }
+
+    /* Сетка фотогалереи */
+    .gallery {
+        grid-template-columns: 1fr 1fr; /* Выстраиваем фотографии в 2 равные колонки */
+    }
+
+    /* Широкая карточка в галерее */
+    .gallery__item--wide {
+        grid-column: span 2; /* Растягиваем элемент на всю ширину (на обе колонки) */
+    }
+
+    /* Обычная карточка в галерее */
+    .gallery__item {
+        min-height: 150px; /* Задаём минимальную высоту карточки, чтобы фото не схлопывались */
+    }
+
+    /* Кнопки на главном экране */
+    .hero__buttons .btn {
+        width: 100%; /* Растягиваем кнопки на всю ширину экрана для удобного нажатия пальцем */
+    }
+
+    /* Дополнительные слои анимации пара */
+    .steam--3, .steam--4 {
+        display: none; /* Скрываем лишние слои, чтобы не перегружать процессор телефона */
+    }
+
+    /* Упрощённый эффект пара на телефоне */
+    .steam {
+        filter: blur(28px); /* Уменьшаем размытие (blur сильно нагружает мобильные браузеры) */
+    }
+
+
+    .hero {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        background: var(--c-dark);
+    }
+
+    .hero__bg {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 42svh;
+        min-height: 260px;
+        z-index: 0;
+
+        background-size: 100% 100%, cover, 100% 100%;
+        background-position: center, center, center;
+    }
+
+    .hero__content {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 2rem 1.25rem 3rem;
+    }
+    
+}
+
+
+/* ===== Кнопки — мобильная версия первый блок не шапка ===== */
+@media (max-width: 640px) {
+
+    .hero__buttons .btn {
+        /* Общие настройки мобильных кнопок */
+    }
+
+    .hero__buttons .btn--primary {
+        /* Кнопка «Забронировать» */
+    }
+
+    .hero__buttons .btn--ghost {
+        /* Кнопка «Познакомиться с баней» */
+    }
+
+}
+
+
+/* ==========================================================================
+   НАСТРОЙКИ ДОСТУПНОСТИ (если у пользователя включено "Уменьшение движения")
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+
+    /* Плавная прокрутка страницы */
+    html {
+        scroll-behavior: auto; /* Отключаем плавный скролл, переходы по якорям происходят мгновенно */
+    }
+
+    /* Анимация пара */
+    .steam {
+        animation: none; /* Полностью останавливаем движение пара */
+        opacity: .35; /* Оставляем статичную полупрозрачную дымку */
+        bottom: -10%; /* Фиксируем положение дымки внизу экрана */
+    }
+
+    /* Элементы, которые должны плавно появляться при прокрутке через JavaScript */
+    .js .reveal {
+        opacity: 1; /* Делаем элементы сразу видимыми */
+        transform: none; /* Убираем сдвиги и масштабирование */
+        transition: none; /* Отключаем плавность анимации */
+    }
+}
+
