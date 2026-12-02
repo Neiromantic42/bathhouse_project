@@ -80,7 +80,7 @@ h3 {
     justify-content: center;
     min-height: 48px;
     padding: .7rem 1.7rem;
-    border-radius: var(--radius);
+    border-radius: 999px;
     font-weight: 600;
     border: 1.5px solid transparent;
     transition: background .25s, color .25s, border-color .25s
@@ -107,6 +107,13 @@ h3 {
 .btn--sm {
     min-height: 42px;
     padding: .45rem 1.2rem
+}
+/* Иконка календаря внутри кнопки */
+.btn__icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-right: 9px;
 }
 
 .btn--lg {
@@ -759,3 +766,71 @@ h3 {
     }
 }
 
+/* ==========================================================================
+   ДЕСКТОП И ПЛАНШЕТ (от 641px): первый экран. Вставить В САМЫЙ КОНЕЦ bathhouse.css.
+   Мобильную версию (до 640px) этот блок не затрагивает.
+   ========================================================================== */
+@media (min-width: 641px) {
+
+    .hero {
+        --c-amber-light: #E3AE6B; /* светлый янтарь для надписей на фото */
+    }
+
+    /* Фон: слева тёмное поле под текст, сверху лёгкая тень под шапку,
+       снизу мягкий переход в следующий блок. Фото на всю площадь (cover). */
+    .hero__bg {
+        background:
+            linear-gradient(90deg, rgba(33, 25, 20, .88) 0%, rgba(33, 25, 20, .62) 30%, rgba(33, 25, 20, 0) 60%),
+            linear-gradient(180deg, rgba(33, 25, 20, .55) 0%, rgba(33, 25, 20, 0) 22%, rgba(33, 25, 20, 0) 75%, rgba(33, 25, 20, .65) 100%),
+            url("../img/hero-bathhouse.jpg") 65% center / cover no-repeat,
+            radial-gradient(ellipse at 70% 40%, var(--c-wood) 0%, var(--c-brown) 45%, var(--c-dark) 100%);
+    }
+
+    /* Текст выровнен по логотипу в шапке и не заходит на баню */
+    .hero__content {
+        max-width: 580px;
+        margin-left: max(1.25rem, calc((100% - 1280px) / 2));
+    }
+
+    .hero__eyebrow {
+        color: var(--c-amber-light);
+        font-size: .9rem;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, .6);
+    }
+
+    .hero__title {
+        font-size: clamp(3rem, 5vw, 4.6rem);
+        color: var(--c-text);
+        text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+    }
+
+    .hero__subtitle {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--c-amber-light);
+        margin-bottom: 1rem;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, .6);
+    }
+
+    .hero__lead {
+        max-width: 520px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #fff;
+        text-shadow: 0 1px 12px rgba(0, 0, 0, .65);
+    }
+
+    /* Обводка второй кнопки светлее, чтобы не терялась на фото */
+    .hero__buttons .btn--ghost {
+        border-color: rgba(245, 240, 232, .8);
+        background: rgba(33, 25, 20, .35);
+    }
+
+    /* ---- ВАРИАНТ Б (текст внизу): раскомментируйте и уберите левый градиент выше ----
+    .hero { align-items: flex-end; }
+    .hero__bg { background:
+        linear-gradient(180deg, rgba(33,25,20,.5) 0%, rgba(33,25,20,0) 25%, rgba(33,25,20,.35) 55%, rgba(33,25,20,.92) 100%),
+        url("../img/hero-bathhouse.jpg") center / cover no-repeat,
+        radial-gradient(ellipse at 70% 40%, var(--c-wood), var(--c-dark)); }
+    ------------------------------------------------------------------------------- */
+}
