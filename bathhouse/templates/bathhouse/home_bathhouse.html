@@ -39,24 +39,48 @@
                 <li><a href="#contacts">Контакты</a></li>
             </ul>
             <div class="nav__mobile-cta">
-                <a class="phone" href="#contacts">Телефон — скоро здесь</a>
-                <a class="btn btn--primary" href="#booking">Забронировать</a>
+                <a class="phone" href="#contacts">+7 (939) 316-96-66</a>
+                <a class="btn btn--primary" href="#booking">
+                    <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="3"
+                              fill="none" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M7 3v4M17 3v4M3 10h18"
+                              fill="none" stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round"/>
+                        <path d="M8 14h3m-3 3h3m3-3h2"
+                              stroke="currentColor" stroke-width="1.5"
+                              stroke-linecap="round"/>
+                    </svg>
+                    Забронировать
+                </a>
             </div>
         </nav>
         <div class="header__actions">
             <!-- TODO: подставить настоящий номер и tel: ссылку -->
             <a class="phone" href="tel:+79393169666">+7 (939) 316-96-66</a>
-            <a class="btn btn--primary btn--sm" href="#booking">Забронировать</a>
+            <a class="btn btn--primary btn--sm" href="#booking">
+                <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="3"
+                          fill="none" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="M7 3v4M17 3v4M3 10h18"
+                          fill="none" stroke="currentColor" stroke-width="1.7"
+                          stroke-linecap="round"/>
+                    <path d="M8 14h3m-3 3h3m3-3h2"
+                          stroke="currentColor" stroke-width="1.5"
+                          stroke-linecap="round"/>
+                </svg>
+                Забронировать
+            </a>
         </div>
         <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false"
-                aria-controls="nav"><span></span><span></span><span></span></button>
+                aria-controls="nav"><span></span><span></span><span></span>
+        </button>
     </div>
 </header>
 
 <main>
     <!-- ===== БЛОК 2. HERO ===== -->
     <section class="hero" aria-labelledby="hero-title">
-        <!-- Фото: bathhouse/static/img/hero-bathhouse.jpg. Пока файла нет — виден градиент-заглушка. -->
         <div class="hero__bg" aria-hidden="true"></div>
         <div class="hero__steam" aria-hidden="true">
             <span class="steam steam--1"></span><span class="steam steam--2"></span>
@@ -69,8 +93,11 @@
                 🔥 Тепло настоящего дерева Жар живого огня
             </p>
             <p class="hero__lead">
-                🪵 Сосновые брёвна с сохранённой корой 🪨 натуральная глиняная отделка и жар дровяной печи
-                <br>🏡На приватной территории в саду туристического городка Лаишево
+                <span class="hero__emoji">🪵</span> Сосновые брёвна с сохранённой корой
+                <br>
+                <span class="hero__emoji">🪨</span> Глиняная отделка и жар дровяной печи
+                <br>
+                <span class="hero__emoji">🏡</span> На приватной территории в саду туристического городка Лаишево
             </p>
             <div class="hero__buttons">
                 <a class="btn btn--primary" href="#booking">
