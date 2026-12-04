@@ -113,51 +113,78 @@
                     </svg>
                     Забронировать
                 </a>
-                <a class="btn btn--ghost" href="#about">Познакомиться с баней</a>
+                <a class="btn btn--ghost" href="#about">
+                    <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 11.5 12 4l9 7.5"
+                              fill="none" stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.5 10.5V20h13v-9.5M9 20v-6h6v6"
+                              fill="none" stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 7.7V5.5h4v5"
+                              fill="none" stroke="currentColor" stroke-width="1.5"
+                              stroke-linecap="round"/>
+                    </svg>
+                    Познакомиться с баней
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- ===== БЛОК 3. ЗНАКОМСТВО ===== -->
+
+    <!-- ===== БЛОК 3. ПРЕДЛОЖЕНИЕ И СТОИМОСТЬ ===== -->
     <section class="section about" id="about" aria-labelledby="about-title">
         <div class="container about__grid">
+
             <div class="about__text reveal">
-                <h2 id="about-title">Баня — это больше, чем просто парная</h2>
-                <p>Это возможность замедлиться, отдохнуть от привычного ритма и провести время в приятной атмосфере.
-                    Тепло, спокойствие и простые радости настоящего банного отдыха.</p>
+
+                <h2 id="about-title">Баня для своей компании</h2>
+
+                <p class="about__description">
+                    Настоящая дровяная баня для отдыха в уютной атмосфере.
+                    Приезжайте парой, с семьёй или друзьями — здесь можно
+                    отвлечься от забот и насладиться настоящим паром.
+                </p>
+
+                <div class="about__pricing">
+
+                    <div class="about__price-row">
+                        <span class="about__price-label">Будни</span>
+                        <strong class="about__price">1 500 ₽ <small>/ час</small></strong>
+                    </div>
+
+                    <div class="about__price-row">
+                        <span class="about__price-label">Выходные и праздники</span>
+                        <strong class="about__price">1 800 ₽ <small>/ час</small></strong>
+                    </div>
+
+                </div>
+
+                <p class="about__conditions">
+                    До 6 человек · Минимальное время бронирования — 2 часа.<br>
+                    Подготовка бани: 1,5 часа летом и 2,5 часа зимой.
+                    Стоимость указана за всю баню.
+                </p>
+
+                <a class="btn btn--primary about__cta" href="#booking">
+                    Забронировать баню
+                </a>
+
             </div>
-            <!-- Фото: заменить блок на <img src="{% static 'img/about.jpg' %}" alt="..."> -->
-            <figure class="photo photo--tall reveal" role="img"
-                    aria-label="Здесь будет фотография бани снаружи или интерьера">
-                <figcaption>Фото: баня в общем плане<br><small>static/img/about.jpg</small></figcaption>
+
+            <!-- Фотография бани -->
+            <!-- Фотография бани -->
+            <figure class="photo photo--tall reveal">
+                <img
+                        src="{% static 'img/photo_2026-06-17_16-14-00.jpg' %}"
+                        alt="Деревянная дровяная баня в Лаишево"
+                        class="about__image"
+                >
             </figure>
+
         </div>
     </section>
 
-    <!-- ===== БЛОК 4. АТМОСФЕРА ===== -->
-    <section class="section section--dark" id="atmosphere" aria-labelledby="atmo-title">
-        <div class="container">
-            <h2 id="atmo-title" class="section__title">Всё для настоящего банного отдыха</h2>
-            <div class="cards">
-                <article class="card reveal">
-                    <div class="card__img card__img--1" aria-hidden="true"></div>
-                    <h3>Жаркая парная</h3>
-                    <p>Место, где начинается настоящий банный отдых.</p></article>
-                <article class="card reveal">
-                    <div class="card__img card__img--2" aria-hidden="true"></div>
-                    <h3>Уютная атмосфера</h3>
-                    <p>Тепло натурального дерева и возможность расслабиться.</p></article>
-                <article class="card reveal">
-                    <div class="card__img card__img--3" aria-hidden="true"></div>
-                    <h3>Время для себя</h3>
-                    <p>Возможность отвлечься от повседневных забот.</p></article>
-                <article class="card reveal">
-                    <div class="card__img card__img--4" aria-hidden="true"></div>
-                    <h3>Отдых в хорошей компании</h3>
-                    <p>Возможность провести время с близкими.</p></article>
-            </div>
-        </div>
-    </section>
 
     <!-- ===== БЛОК 5. ГАЛЕРЕЯ ===== -->
     <section class="section" id="gallery" aria-labelledby="gal-title">
