@@ -10,23 +10,43 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
+import os
 from pathlib import Path
+from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-1m01wbd-%&*e#b&fbzk0$c#3l%uzkj1*w%e!-*cyty5f7hrc^l"
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+
+if not SECRET_KEY:
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY is not set in environment variables"
+    )
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Для локальной разработки
+# DEBUG = True
+# Дебаг в продакшен
+DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
 
-# ALLOWED_HOSTS = []
-ALLOWED_HOSTS = ['192.168.0.108', '127.0.0.1', 'localhost', '0.0.0.0']
+# ALLOWED_HOSTS для локальной разработки
+# ALLOWED_HOSTS = ['192.168.0.108', '127.0.0.1', 'localhost', '0.0.0.0']
+# ALLOWED_HOSTS в продакшене
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv(
+        "DJANGO_ALLOWED_HOSTS",
+        "127.0.0.1,localhost,192.168.0.108"
+    ).split(",")
+    if host.strip()
+]
 
 
 # Application definition
@@ -117,3 +137,15 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+
+# Security settings for production
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
+    # Nginx сообщает Django, что исходный запрос пришёл по HTTPS.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
