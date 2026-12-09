@@ -230,47 +230,96 @@
     </section>
 
     <!-- ===== БЛОК 8. КОНТАКТЫ ===== -->
+
     <section class="section section--dark" id="contacts" aria-labelledby="cont-title">
         <div class="container contacts">
             <div>
                 <h2 id="cont-title">Будем рады видеть вас</h2>
+
                 <dl class="contacts__list">
                     <dt>Телефон</dt>
-                    <dd class="todo">будет указан</dd>
+                    <dd>
+                        <a href="tel:+79393169666">
+                            +7 (939) 316-96-66
+                        </a>
+                    </dd>
+
                     <dt>Telegram</dt>
-                    <dd class="todo">будет указан</dd>
+                    <dd>
+                        <a href="https://t.me/Neuromant1k"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Написать в Telegram
+                        </a>
+                    </dd>
+
                     <dt>WhatsApp</dt>
-                    <dd class="todo">будет указан</dd>
+                    <dd>
+                        <a href="https://wa.me/79393169666"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Написать в WhatsApp
+                        </a>
+                    </dd>
+
                     <dt>Адрес</dt>
-                    <dd class="todo">будет указан</dd>
+                    <dd>
+                        <a href="https://yandex.ru/maps/?text=Татарстан%2C%20Лаишево%2C%20улица%20Горького%2C%2066А"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Республика Татарстан, г. Лаишево,
+                            ул. Горького, 66А
+                        </a>
+                    </dd>
+
                     <dt>Режим работы</dt>
-                    <dd class="todo">будет указан</dd>
+                    <dd>Ежедневно и круглосуточно</dd>
                 </dl>
             </div>
-            <!-- TODO: встроить карту (iframe) -->
-            <div class="map" role="img" aria-label="Здесь будет карта"><span>Карта</span></div>
+
+            <div class="map map--yandex">
+                <div class="map__frame">
+                    <iframe
+                            src="https://yandex.ru/map-widget/v1/?ll=49.551592%2C55.407975&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCgoyMjA4NzU5NjI3En3QoNC-0YHRgdC40Y8sINCg0LXRgdC_0YPQsdC70LjQutCwINCi0LDRgtCw0YDRgdGC0LDQvSAo0KLQsNGC0LDRgNGB0YLQsNC9KSwg0JvQsNC40YjQtdCy0L4sINGD0LvQuNGG0LAg0JPQvtGA0YzQutC-0LPQviwgNjbQkCIKDdY0RkIVxKFdQg%2C%2C&utm_source=chatgpt.com&z=19"
+                            width="100%"
+                            height="400"
+                            frameborder="0"
+                            allowfullscreen="true"
+                            loading="lazy"
+                            title="Баня в Лаишево на Яндекс Картах">
+                    </iframe>
+                </div>
+
+                <a
+                        class="map__link"
+                        href="https://yandex.ru/maps/20606/laishevo/house/ulitsa_gorkogo_66a/YEAYcwJhTEwFQFtvfXhxdnVkYQ==/?ll=49.551592%2C55.407975&z=19"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                    Открыть в Яндекс Картах
+                </a>
+            </div>
         </div>
     </section>
-</main>
 
-<!-- ===== ПОДВАЛ ===== -->
-<footer class="footer">
-    <div class="container footer__inner">
-        <strong class="logo__text">РУССКАЯ БАНЯ</strong>
-        <nav aria-label="Навигация в подвале">
-            <ul>
-                <li><a href="#top">Главная</a></li>
-                <li><a href="#about">О бане</a></li>
-                <li><a href="#atmosphere">Атмосфера</a></li>
-                <li><a href="#services">Услуги и цены</a></li>
-                <li><a href="#gallery">Галерея</a></li>
-                <li><a href="#contacts">Контакты</a></li>
-            </ul>
-        </nav>
-        <small>© Русская баня</small>
-    </div>
-</footer>
 
-<script src="{% static 'js/bathhouse.js' %}" defer></script>
+    <!-- ===== ПОДВАЛ ===== -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <strong class="logo__text">РУССКАЯ БАНЯ</strong>
+            <nav aria-label="Навигация в подвале">
+                <ul>
+                    <li><a href="#top">Главная</a></li>
+                    <li><a href="#about">О бане</a></li>
+                    <li><a href="#atmosphere">Атмосфера</a></li>
+                    <li><a href="#services">Услуги и цены</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <small>© Русская баня</small>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/bathhouse.js' %}" defer></script>
 </body>
 </html>
