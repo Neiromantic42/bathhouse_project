@@ -1,0 +1,47 @@
+services:
+  web:
+    # Собираем образ из Dockerfile проекта
+    build: .
+
+    # Имя образа
+    image: banya-web:latest
+
+    # Фиксированное имя — по нему Nginx найдёт контейнер
+    container_name: banya_web
+
+    # Автоматически перезапускаем приложение после сбоев
+    restart: unless-stopped
+
+    # Загружаем секреты из серверного .env
+    env_file:
+      - .env
+
+    environment:
+      # На сервере всегда работаем в production-режиме
+      DJANGO_DEBUG: "False"
+
+      # Путь к постоянной базе SQLite
+      DJANGO_DB_PATH: /data/db.sqlite3
+
+    volumes:
+      # База данных хранится отдельно от исходного кода
+      - ./data:/data
+
+      # Собранная статика хранится отдельно от образа
+      - ./staticfiles:/app/staticfiles
+
+    # Применяем миграции, собираем статику и запускаем Gunicorn
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py collectstatic --noinput &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --access-logfile -"
+
+    # Подключаем приложение к сети существующего Glamping Nginx
+    networks:
+      - glamping_default
+
+networks:
+  glamping_default:
+    # Используем уже существующую сеть, не создавая новую
+    external: true
+    name: glamping_default
