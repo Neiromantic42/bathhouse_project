@@ -1,5 +1,5 @@
 services:
-  web:
+  banya:
     # Собираем образ из Dockerfile проекта
     build: .
 
@@ -27,8 +27,8 @@ services:
       # База данных хранится отдельно от исходного кода
       - ./data:/data
 
-      # Собранная статика хранится отдельно от образа
-      - ./staticfiles:/app/staticfiles
+#      # Собранная статика хранится отдельно от образа
+#      - ./staticfiles:/app/staticfiles
 
     # Применяем миграции, собираем статику и запускаем Gunicorn
     command: >
