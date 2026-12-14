@@ -97,7 +97,7 @@
                 <br>
                 <span class="hero__emoji">🪨</span> Глиняная отделка и жар дровяной печи
                 <br>
-                <span class="hero__emoji">🏡</span> На приватной территории в саду туристического городка Лаишево
+                <span class="hero__emoji">🏡</span> На приватной территории в саду
             </p>
             <div class="hero__buttons">
                 <a class="btn btn--primary" href="#booking">
@@ -192,10 +192,27 @@
             <h2 id="gal-title" class="section__title">Загляните внутрь</h2>
             <!-- Lightbox: позже достаточно повесить обработчик на .gallery__item[data-full] -->
             <div class="gallery">
-                <a class="gallery__item gallery__item--wide" href="#gallery" data-full=""><span>Внешний вид бани</span></a>
-                <a class="gallery__item" href="#gallery" data-full=""><span>Парная</span></a>
-                <a class="gallery__item" href="#gallery" data-full=""><span>Зона отдыха</span></a>
-                <a class="gallery__item gallery__item--wide" href="#gallery" data-full=""><span>Детали интерьера</span></a>
+                <a class="gallery__item gallery__item--wide"
+                   href="{% static 'img/photo_2022-03-26_10-04-52.jpg' %}"
+                   data-full="{% static 'img/photo_2022-03-26_10-04-52.jpg' %}">
+                    <img src="{% static 'img/photo_2022-03-26_10-04-52.jpg' %}" alt="Внешний вид бани">
+                    <span class="gallery__caption">Общий план на участок с баней</span>
+                </a>
+
+                <a class="gallery__item"
+                   href="{% static 'img/steam_room.webp' %}"
+                   data-full="{% static 'img/steam_room.webp' %}">
+                    <img src="{% static 'img/steam_room.webp' %}" alt="Парная бани">
+                    <span class="gallery__caption">Парная</span>
+                </a>
+
+                <a class="gallery__item" href="#gallery" data-full="">
+                    <span>Зона отдыха</span>
+                </a>
+
+                <a class="gallery__item gallery__item--wide" href="#gallery" data-full="">
+                    <span>Детали интерьера</span>
+                </a>
             </div>
         </div>
     </section>

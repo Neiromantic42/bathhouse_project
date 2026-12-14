@@ -21,5 +21,7 @@ from bathhouse import views as bathhouse_views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path('', bathhouse_views.home, name='home')
+    path('', bathhouse_views.home, name='home'),
+    path("robots.txt", bathhouse_views.robots_txt, name="robots_txt"),
+    path("sitemap.xml", bathhouse_views.sitemap_xml, name="sitemap_xml"),
 ]
