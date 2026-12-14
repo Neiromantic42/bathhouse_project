@@ -18,10 +18,20 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from bathhouse import views as bathhouse_views
+from django.http import HttpResponse
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path('', bathhouse_views.home, name='home'),
     path("robots.txt", bathhouse_views.robots_txt, name="robots_txt"),
     path("sitemap.xml", bathhouse_views.sitemap_xml, name="sitemap_xml"),
+    path(
+        "yandex_78c9ca7eb64d3c29.html",
+        lambda request: HttpResponse(
+            "<html><head><meta http-equiv=\"Content-Type\" "
+            "content=\"text/html; charset=UTF-8\"></head>"
+            "<body>Verification: 78c9ca7eb64d3c29</body></html>",
+            content_type="text/html; charset=UTF-8",
+        ),
+    ),
 ]
