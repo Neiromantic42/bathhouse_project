@@ -1324,9 +1324,15 @@ html {
         font-size: clamp(1.4rem, 5.3vw, 1.80rem);
     }
 
+    /* «Дровяная печь» */
+    .is-android .hero__title {
+        font-size: clamp(2.0rem, 6.2vw, 4.9rem);
+    }
+
     .is-android h3 {
         font-size: 1.1rem;
     }
+
 }
 
 /* По умолчанию — десктоп */
