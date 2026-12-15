@@ -5,8 +5,25 @@
     var burger = document.getElementById('burger');
     var nav = document.getElementById('nav');
 
-    // Мобильное меню
+    // Мобильное меню + блокировка прокрутки фона
+    var lockY = 0;
+
     function setMenu(open) {
+        if (open === nav.classList.contains('is-open')) return;
+
+        var s = document.body.style;
+        if (open) {
+            lockY = window.scrollY;          // запоминаем позицию страницы
+            s.position = 'fixed';            // «замораживаем» фон
+            s.top = -lockY + 'px';
+            s.left = '0';
+            s.right = '0';
+            s.width = '100%';
+        } else {
+            s.position = s.top = s.left = s.right = s.width = '';
+            window.scrollTo({top: lockY, left: 0, behavior: 'instant'}); // возвращаем на то же место
+        }
+
         nav.classList.toggle('is-open', open);
         header.classList.toggle('is-open', open);
         burger.setAttribute('aria-expanded', open);
@@ -21,6 +38,11 @@
     });
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') setMenu(false);
+    });
+
+    // Если экран стал широким (поворот планшета), закрываем меню и снимаем блокировку
+    window.matchMedia('(min-width: 961px)').addEventListener('change', function (e) {
+        if (e.matches) setMenu(false);
     });
 
     // Шапка получает фон при прокрутке
@@ -92,5 +114,4 @@
             if (e.key === 'Escape') closeLightbox();
         });
     }
-
 })();

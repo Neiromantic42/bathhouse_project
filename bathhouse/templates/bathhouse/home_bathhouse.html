@@ -7,12 +7,17 @@
     <meta name="description"
           content="Настоящая русская баня: жаркая парная, аромат дерева и время, которое принадлежит только вам. Свяжитесь с нами, чтобы узнать о свободном времени.">
     <meta name="theme-color" content="#211914">
+    <!-- Иконка сайта -->
+    <link rel="icon" type="image/png" href="{% static 'icons/photo_2022-03-26_10-04-44.jpg' %}">
     <!-- Шрифты: Playfair Display (заголовки), Manrope (текст). Позже можно разместить локально. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Playfair+Display:wght@500;700&display=swap&subset=cyrillic"
           rel="stylesheet">
-    {#  <link rel="stylesheet" href="{% static 'css/bathhouse.css' %}">#}
+    <!-- Вставить в <head> home_bathhouse.html, ПЕРЕД строкой <link rel="stylesheet" ... bathhouse.css ...> -->
+    <script>
+        if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('is-android');
+    </script>
     <link rel="stylesheet" href="{% static 'css/bathhouse.css' %}?v={% now 'U' %}">
     <!-- TODO: favicon добавить, когда появится файл (static/img/favicon.ico) -->
 </head>
@@ -88,16 +93,24 @@
         </div>
         <div class="container hero__content">
             <p class="hero__eyebrow">МЕСТО ГДЕ МОЖНО ВЫДОХНУТЬ</p>
-            <h1 class="hero__title" id="hero-title">Дровяная баня</h1>
+            <h1 class="hero__title" id="hero-title">
+                Дровяная печь
+                <img src="/static/icons/stove.png" alt="" class="hero__icon">
+            </h1>
             <p class="hero__subtitle">
-                🔥 Тепло настоящего дерева Жар живого огня
+                <span class="hero__subtitle-desktop">🔥 Тепло настоящего дерева Жар живого огня</span>
+                <span class="hero__subtitle-mobile">
+        🌲 Тепло настоящего дерева
+        <br>
+        🔥 Жар живого огня
+    </span>
             </p>
             <p class="hero__lead">
                 <span class="hero__emoji">🪵</span> Сосновые брёвна с сохранённой корой
                 <br>
-                <span class="hero__emoji">🪨</span> Глиняная отделка и жар дровяной печи
+                <span class="hero__emoji">🏺</span> Глиняная отделка и жар дровяной печи
                 <br>
-                <span class="hero__emoji">🏡</span> На приватной территории в саду
+                <span class="hero__emoji">🌿</span> На приватной территории в саду
             </p>
             <div class="hero__buttons">
                 <a class="btn btn--primary" href="#booking">
