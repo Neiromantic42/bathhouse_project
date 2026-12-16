@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Русская баня — тёплый отдых для души и тела</title>
+    <title>Баня в Лаишево - тёплый отдых для души и тела</title>
     <meta name="description"
-          content="Настоящая русская баня: жаркая парная, аромат дерева и время, которое принадлежит только вам. Свяжитесь с нами, чтобы узнать о свободном времени.">
+          content="Баня в Лаишево: жаркая парная, аромат дерева и уютная атмосфера. Узнайте о свободном времени и забронируйте отдых">
     <meta name="theme-color" content="#211914">
     <!-- Иконка сайта -->
     <link rel="apple-touch-icon"
@@ -222,12 +222,20 @@
                     <span class="gallery__caption">Парная</span>
                 </a>
 
-                <a class="gallery__item" href="#gallery" data-full="">
-                    <span>Зона отдыха</span>
+                <a class="gallery__item"
+                   href="{% static 'img/photo_2026-06-17_16-13-59.jpg' %}"
+                   data-full="{% static 'img/photo_2026-06-17_16-13-59.jpg' %}">
+                    <img src="{% static 'img/photo_2026-06-17_16-13-59.jpg' %}"
+                         alt="Предбанник бани в Лаишево">
+                    <span class="gallery__caption">Предбанник</span>
                 </a>
 
-                <a class="gallery__item gallery__item--wide" href="#gallery" data-full="">
-                    <span>Детали интерьера</span>
+                <a class="gallery__item gallery__item--wide"
+                   href="{% static 'img/interior-details.webp' %}"
+                   data-full="{% static 'img/interior-details.webp' %}">
+                    <img src="{% static 'img/interior-details.webp' %}"
+                         alt="Интерьер бани в Лаишево">
+                    <span class="gallery__caption">Интерьер бани</span>
                 </a>
             </div>
         </div>
@@ -239,14 +247,30 @@
             <h2 id="serv-title" class="section__title">Банный отдых</h2>
             <div class="services">
                 <!-- TODO: заполнить после подтверждения владельцем -->
-                <div class="service reveal"><h3>Стоимость аренды</h3>
-                    <p class="todo">Будет указана позже</p></div>
-                <div class="service reveal"><h3>Продолжительность посещения</h3>
-                    <p class="todo">Будет указана позже</p></div>
-                <div class="service reveal"><h3>Дополнительные услуги</h3>
-                    <p class="todo">Будут указаны позже</p></div>
-                <div class="service reveal"><h3>Условия бронирования</h3>
-                    <p class="todo">Будут указаны позже</p></div>
+                <div class="service reveal">
+                    <h3>Стоимость аренды</h3>
+                    <p>Будни — 1 500 ₽/час</p>
+                    <p>Выходные и праздничные дни — 1 800 ₽/час</p>
+                    <p>🎁 Третий час в будни — бесплатно!</p>
+                </div>
+                <div class="service reveal">
+                    <h3>Продолжительность посещения</h3>
+                    <p>🕒Минимальное время аренды — 2 часа.</p>
+                    <p>Можно продлить отдых по предварительному согласованию.</p>
+                </div>
+                <div class="service reveal">
+                    <h3>Дополнительные услуги</h3>
+                    <p>🍃Берёзовый веник — 350 ₽</p>
+                    <p>🌳Дубовый веник — 450 ₽</p>
+                    <p>🍯Чай с малиной или мёдом — 500 ₽</p>
+                    <p>♨️Мангал и садовая мебель для летнего отдыха.</p>
+                </div>
+                <div class="service reveal">
+                    <h3>Условия бронирования</h3>
+                    <p>☀️ Летом — бронирование минимум за 1,5–2 часа до посещения.</p>
+                    <p>❄️ Зимой — минимум за 3 часа до посещения. Это время необходимо для растопки печи.</p>
+                    <p>💳 Бронирование подтверждается после 100% предоплаты.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -254,7 +278,7 @@
     <!-- ===== БЛОК 7. БРОНИРОВАНИЕ ===== -->
     <section class="section booking" id="booking" aria-labelledby="book-title">
         <div class="container booking__box reveal">
-            <h2 id="book-title">Пора запланировать отдых</h2>
+            <h2 id="book-title">Пора запланировать отдых<br>в Лаишево</h2>
             <p>Хотите провести время в настоящей бане? Свяжитесь с нами, чтобы узнать о свободном времени и условиях
                 посещения.</p>
             <!-- TODO: заменить на форму или ссылку на бронирование -->
@@ -338,7 +362,7 @@
     <!-- ===== ПОДВАЛ ===== -->
     <footer class="footer">
         <div class="container footer__inner">
-            <strong class="logo__text">РУССКАЯ БАНЯ</strong>
+            <strong class="logo__text">БАНЯ В ЛАИШЕВО</strong>
             <nav aria-label="Навигация в подвале">
                 <ul>
                     <li><a href="#top">Главная</a></li>
@@ -349,7 +373,7 @@
                     <li><a href="#contacts">Контакты</a></li>
                 </ul>
             </nav>
-            <small>© Русская баня</small>
+            <small>© Баня Лаишево</small>
         </div>
     </footer>
 
