@@ -994,6 +994,138 @@ h3 {
         line-height: 1.6;
     }
 
+    /* Контакты: мобильные кнопки */
+    .contacts__list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .45rem;
+    }
+
+    .contacts__list dt {
+        margin-top: .65rem;
+        font-size: .9rem;
+    }
+
+    .contacts__list dd a {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 52px;
+        box-sizing: border-box;
+        padding: .8rem 1rem;
+        border: 1px solid rgba(197, 138, 72, .45);
+        border-radius: 12px;
+        background: rgba(55, 39, 29, .75);
+        color: #f1e8dc;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+
+    /* Режим работы — неоновый стиль GTA VI */
+    .contacts__schedule {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 52px;
+        box-sizing: border-box;
+        padding: .8rem 1rem;
+        border: 1px solid #ff65d8;
+        border-radius: 12px;
+        background: linear-gradient(
+                120deg,
+                #8e24aa,
+                #e02b91,
+                #7138d8,
+                #8e24aa
+        );
+        background-size: 300% 300%;
+        color: #ffffff;
+        font-weight: 700;
+        text-shadow: 0 0 8px rgba(255, 255, 255, .7);
+        box-shadow: 0 0 8px rgba(255, 65, 200, .6),
+        0 0 20px rgba(142, 36, 170, .45);
+        animation: schedule-neon 5s ease infinite;
+    }
+
+    /* Переливание розово-фиолетовых оттенков */
+    @keyframes schedule-neon {
+        0%, 100% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+    }
+
+    /* Учитываем настройки уменьшения анимации */
+    @media (prefers-reduced-motion: reduce) {
+        .contacts__schedule {
+            animation: none;
+        }
+    }
+
+
+
+    .contacts__list dd a:active {
+        background: rgba(197, 138, 72, .25);
+    }
+
+    .contacts__schedule {
+        padding: .8rem 1rem;
+        border: 1px solid rgba(197, 138, 72, .3);
+        border-radius: 12px;
+        color: #f1e8dc;
+    }
+
+    /* Размер иконок контактов */
+    .contacts__icon {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        object-fit: contain;
+        margin-right: 14px;
+    }
+
+
+    /* Телефон — тёплый янтарный градиент */
+    .contacts__list dd a[href^="tel:"] {
+        background: linear-gradient(135deg, #d9a441, #a96b24);
+        border-color: #e6b65d;
+        color: #24170c;
+        box-shadow: 0 4px 12px rgba(217, 164, 65, .25);
+    }
+
+    /* WhatsApp — фирменный зелёный градиент */
+    .contacts__list dd a[href*="wa.me"] {
+        background: linear-gradient(135deg, #32d875, #128c50);
+        border-color: #45e68a;
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(37, 211, 102, .25);
+    }
+
+    /* Telegram — голубой градиент */
+    .contacts__list dd a[href*="t.me"] {
+        background: linear-gradient(135deg, #38bdf8, #1685c5);
+        border-color: #55c5f5;
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(42, 171, 238, .25);
+    }
+
+    /* Яндекс Карты — красно-оранжевый градиент */
+    .contacts__list dd a[href*="yandex.ru/maps"] {
+        background: linear-gradient(135deg, #ff7043, #d94332);
+        border-color: #ff8965;
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(255, 91, 54, .25);
+    }
+
+    /* Эффект нажатия на мобильном устройстве */
+    .contacts__list dd a:active {
+        transform: scale(.98);
+        filter: brightness(.9);
+    }
+
+
 }
 
 
@@ -1122,13 +1254,6 @@ h3 {
     }
 
 
-    /* ---- ВАРИАНТ Б (текст внизу): раскомментируйте и уберите левый градиент выше ----
-    .hero { align-items: flex-end; }
-    .hero__bg { background:
-        linear-gradient(180deg, rgba(33,25,20,.5) 0%, rgba(33,25,20,0) 25%, rgba(33,25,20,.35) 55%, rgba(33,25,20,.92) 100%),
-        url("../img/hero-bathhouse.jpg") center / cover no-repeat,
-        radial-gradient(ellipse at 70% 40%, var(--c-wood), var(--c-dark)); }
-    ------------------------------------------------------------------------------- */
 }
 
 /* ===== HERO: типографика десктопа ===== */
@@ -1364,6 +1489,35 @@ html {
     .is-android h3 {
         font-size: 1.1rem;
     }
+
+    /* Контактные кнопки Android */
+    .is-android .contacts__list dd a {
+        justify-content: flex-start;
+        gap: 9px;
+        padding: .7rem 1rem;
+        font-size: .80rem;
+        line-height: 1.3;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+
+    /* Уменьшаем иконки и сохраняем для них фиксированное место */
+    .is-android .contacts__icon {
+        width: 28px;
+        height: 28px;
+        flex: 0 0 28px;
+        margin-right: 0;
+    }
+
+    /* Уменьшаем текст режима работы на Android */
+    .is-android .contacts__schedule {
+        font-size: .80rem;
+        line-height: 1.3;
+        padding: .7rem 1rem;
+    }
+
 
 }
 
