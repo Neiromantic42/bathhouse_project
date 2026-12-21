@@ -7,11 +7,17 @@
     <meta name="description"
           content="Баня в Лаишево: жаркая парная, аромат дерева и уютная атмосфера. Узнайте о свободном времени и забронируйте отдых">
     <meta name="theme-color" content="#211914">
-    <!-- Иконка сайта -->
-    <link rel="apple-touch-icon"
-          href="{% static 'icons/bathhouse-icon.png' %}">
-    <link rel="icon" type="image/png"
-          href="{% static 'icons/bathhouse-icon.png' %}">
+    <!-- Иконки сайта -->
+    <link rel="icon" href="{% static 'icons/favicon.ico' %}" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16"
+          href="{% static 'icons/favicon-16x16.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32"
+          href="{% static 'icons/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="96x96"
+          href="{% static 'icons/favicon-96x96.png' %}">
+    <link rel="apple-touch-icon" sizes="180x180"
+          href="{% static 'icons/apple-icon-180x180.png' %}">
+    <link rel="manifest" href="{% static 'icons/site.webmanifest' %}">
     <!-- Шрифты: Playfair Display (заголовки), Manrope (текст). Позже можно разместить локально. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +28,6 @@
         if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('is-android');
     </script>
     <link rel="stylesheet" href="{% static 'css/bathhouse.css' %}?v={% now 'U' %}">
-    <!-- TODO: favicon добавить, когда появится файл (static/img/favicon.ico) -->
 </head>
 <body>
 
