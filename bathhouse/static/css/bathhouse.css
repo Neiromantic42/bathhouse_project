@@ -2017,3 +2017,26 @@ html {
     outline-offset: 4px;
     border-radius: 12px;
 }
+
+
+/* ===== Фикс десктопной шапки: запрет сжатия при уменьшении окна ===== */
+@media (min-width: 961px) {
+    .header__inner {
+        min-width: 1280px;
+    }
+
+    .header__inner > .logo,
+    .header__inner > .nav,
+    .header__inner > .header__actions {
+        flex-shrink: 0;
+    }
+
+    .nav__list {
+        flex-shrink: 0;
+        flex-wrap: nowrap;
+    }
+
+    .nav__list a {
+        white-space: nowrap;
+    }
+}
