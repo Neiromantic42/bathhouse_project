@@ -802,6 +802,15 @@ h3 {
         filter: blur(28px); /* Уменьшаем размытие (blur сильно нагружает мобильные браузеры) */
     }
 
+    /* Заголовок Дровяная печь - цвет золото*/
+    .hero__title {
+        color: #D6A45F;
+    }
+
+    /* Скрываем надпись "место где можно выдохнуть" над заголовком только на мобильных */
+    .hero__eyebrow {
+        display: none;
+    }
 
     .hero {
         min-height: auto;
@@ -857,9 +866,9 @@ h3 {
         white-space: nowrap;
         font-size: clamp(1.7rem, 6.5vw, 2.1rem);
         line-height: 1.15;
-        text-align: left;
+        text-align: center;
         margin-bottom: 1.5rem;
-        color: var(--c-text);
+        color: #D6A45F;
     }
 
     .about__description {
@@ -1497,17 +1506,14 @@ h3 {
 }
 
 
-}
-
 /* ===== HERO: типографика десктопа ===== */
 @media (min-width: 961px) {
 
     /* Положение и ширина всего текстового блока */
     .hero__content {
-        width: min(620px, 44vw);
-        max-width: 620px;
-        margin-left: clamp(2rem, 5vw, 5.2rem);
-        margin-right: 0;
+        width: min(1160px, calc(100% - 2.5rem));
+        max-width: 1160px;
+        margin-inline: auto;
     }
 
     /* Надпись над заголовком */
@@ -1553,7 +1559,7 @@ h3 {
         font-weight: 500;
         line-height: 1.3;
         letter-spacing: .02em;
-        color: #D9A25E;
+        color: #E3AE6B;
         margin-bottom: 1.4rem;
     }
 
@@ -1564,7 +1570,7 @@ h3 {
         font-weight: 500;
         line-height: 1.55;
         letter-spacing: .01em;
-        color: #F0E8DC;
+        color: #E8DED0;
         max-width: 590px;
         margin-bottom: 2.2rem;
     }
@@ -1591,6 +1597,95 @@ h3 {
 
     .hero__emoji {
         display: none;
+    }
+
+    /* ==========================================================
+   ABOUT — PREMIUM DESKTOP DESIGN
+   Только десктоп. Мобильные стили не затрагиваются.
+   ========================================================== */
+    .about__text {
+        max-width: 620px;
+    }
+
+    .about__text h2 {
+        font-family: var(--f-head);
+        font-size: clamp(2.8rem, 3.5vw, 3.8rem);
+        line-height: 1.08;
+        font-weight: 600;
+        color: #F5F0E8;
+        margin-bottom: 1.5rem;
+    }
+
+    .about__description {
+        max-width: 32em;
+        font-family: var(--f-body);
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: #D8C6AE;
+        margin-bottom: 2rem;
+    }
+
+    .about__pricing {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .about__price-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: .7rem;
+        min-width: 0;
+        padding: 1.35rem 1.4rem;
+        background: linear-gradient(
+                145deg,
+                rgba(197, 138, 72, .13),
+                rgba(33, 25, 20, .55)
+        );
+        border: 1px solid rgba(197, 138, 72, .35);
+        border-radius: 14px;
+    }
+
+    .about__price-label {
+        font-family: var(--f-body);
+        font-size: .85rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: #C5A77F;
+    }
+
+    .about__price {
+        font-family: var(--f-head);
+        font-size: clamp(2rem, 2.5vw, 2.6rem);
+        line-height: 1;
+        font-weight: 600;
+        color: #E3AE6B;
+        white-space: nowrap;
+    }
+
+    .about__price small {
+        font-family: var(--f-body);
+        font-size: .9rem;
+        font-weight: 400;
+        color: #D8C6AE;
+    }
+
+    .about__conditions {
+        padding-left: 1rem;
+        border-left: 2px solid rgba(197, 138, 72, .65);
+        font-family: var(--f-body);
+        font-size: .88rem;
+        line-height: 1.8;
+        color: #C5B6A4;
+        margin-bottom: 1.8rem;
+    }
+
+    .about__cta {
+        min-width: 240px;
+        min-height: 54px;
+        font-size: 1rem;
     }
 }
 
@@ -1805,7 +1900,7 @@ html {
     /* Заголовок */
     .booking__box h2 {
         margin-bottom: 1.2rem;
-        color: #D6A45F;
+        color: #F5F0E8;
         font-family: var(--f-heading);
         font-size: clamp(2rem, 3vw, 2.8rem);
         line-height: 1.2;
