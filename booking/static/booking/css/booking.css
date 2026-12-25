@@ -1,0 +1,203 @@
+/* Замените значения на переменные и шрифты основного сайта */
+.bk {
+    --gold: #d9a441;
+    --dark: #1c0d05;
+    --text: #f6ead6;
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    background: var(--dark);
+    font: 16px/1.5 Georgia, "Times New Roman", serif;
+}
+
+.bk::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(rgba(20, 8, 2, .35), rgba(20, 8, 2, .65)), var(--bk-bg) center/cover;
+}
+
+.bk *, .bk *::before {
+    box-sizing: border-box;
+}
+
+.bk [hidden] {
+    display: none;
+}
+
+.bk-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 16px;
+}
+
+.bk h1 {
+    color: var(--gold);
+    font-size: clamp(2rem, 7vw, 3rem);
+    line-height: 1.15;
+    margin: 0 0 12px;
+}
+
+.bk-note {
+    border-left: 3px solid var(--gold);
+    padding-left: 12px;
+}
+
+.bk-panel {
+    background: rgba(28, 13, 5, .72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(217, 164, 65, .45);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+    padding: clamp(14px, 4vw, 32px);
+}
+
+.bk fieldset {
+    border: 0;
+    border-bottom: 1px solid rgba(217, 164, 65, .25);
+    margin: 0 0 24px;
+    padding: 0 0 24px;
+    min-width: 0;
+}
+
+.bk legend, .bk h2 {
+    color: var(--gold);
+    font-size: 1.35rem;
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+.bk label {
+    display: block;
+    margin-top: 14px;
+}
+
+.bk input, .bk select, .bk textarea, .bk button {
+    font: inherit;
+    color: var(--text);
+    border: 1px solid rgba(217, 164, 65, .4);
+    border-radius: 8px;
+    background: #2a150a;
+    min-height: 44px;
+}
+
+.bk input, .bk select, .bk textarea {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 4px;
+}
+
+.bk button {
+    cursor: pointer;
+    min-width: 0;
+}
+
+.bk :focus-visible {
+    outline: 2px solid #ffd783;
+    outline-offset: 2px;
+}
+
+.bk-cal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.bk-cal-head button {
+    width: 44px;
+}
+
+.bk-grid {
+    display: grid;
+    grid-template-columns:repeat(7, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.bk-week {
+    text-align: center;
+    opacity: .7;
+    margin-bottom: 4px;
+}
+
+.bk button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.bk .today {
+    border: 2px solid var(--gold);
+}
+
+.bk .unavailable {
+    text-decoration: line-through;
+    opacity: .5;
+}
+
+.bk [aria-pressed="true"], .bk .bk-submit {
+    background: linear-gradient(#efc366, #c58c2b);
+    color: var(--dark);
+    font-weight: bold;
+}
+
+.bk-times {
+    display: grid;
+    grid-template-columns:repeat(auto-fill, minmax(76px, 1fr));
+    gap: 8px;
+}
+
+#bk-sum {
+    font-size: 2rem;
+    margin: 0;
+    color: var(--gold);
+}
+
+.bk-submit {
+    width: 100%;
+}
+
+.bk-row {
+    display: grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+    align-items: end;
+}
+
+.bk-date {
+    position: relative;
+    margin-top: 14px;
+}
+
+.bk .bk-field {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.bk-cal {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 6px);
+    left: 0;
+    width: min(340px, calc(100vw - 64px));
+    padding: 10px;
+    background: #2a150a;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .6);
+}
+
+.bk-total {
+    margin-top: 24px;
+}
+
+@media (max-width: 480px) {
+    .bk-row {
+        grid-template-columns:minmax(0, 1fr);
+    }
+}

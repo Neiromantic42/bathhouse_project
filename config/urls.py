@@ -16,13 +16,14 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from bathhouse import views as bathhouse_views
 from django.http import HttpResponse
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path('', bathhouse_views.home, name='home'),
+    path("", include("booking.urls")),
     path("robots.txt", bathhouse_views.robots_txt, name="robots_txt"),
     path("sitemap.xml", bathhouse_views.sitemap_xml, name="sitemap_xml"),
     path(

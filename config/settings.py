@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "bathhouse",  # подключаем основное приложение бани (главная страница)
+    "booking",  # подключаем приложение бронирвоания
 ]
 
 MIDDLEWARE = [
@@ -95,7 +96,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": os.getenv("DJANGO_DB_PATH", BASE_DIR / "db.sqlite3"),
+        "NAME": os.getenv("DJANGO_DB_PATH", BASE_DIR / "data" / "db.sqlite3"),
     }
 }
 
@@ -137,10 +138,27 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # Security settings for production
 if not DEBUG:
     SECURE_SSL_REDIRECT = (
-        os.getenv("SECURE_SSL_REDIRECT", "True").lower() == "true"
+            os.getenv("SECURE_SSL_REDIRECT", "True").lower() == "true"
     )
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 
     # Nginx сообщает Django, что исходный запрос пришёл по HTTPS.
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# Gmail SMTP
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtp.gmail.com"
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+# Адреса для уведомлений администратора
+BOOKING_ADMIN_EMAILS = [
+    email.strip()
+    for email in os.getenv("BOOKING_ADMIN_EMAILS", "").split(",")
+    if email.strip()
+]
