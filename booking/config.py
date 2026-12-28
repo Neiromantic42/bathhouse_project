@@ -3,9 +3,11 @@
 BOOKING = {
     "timeZone": "Europe/Moscow",
     # Баня работает круглосуточно, без выходных
-    "buffer": 2,             # часов на подготовку между гостями (можно 1)
+    "buffer": 2,  # часов на подготовку между гостями (можно 1)
+    "summerPreparation": 2,  # подготовка летом
+    "winterPreparation": 3,  # подготовка зимой
     "minHours": 2,
-    "maxHours": 8,           # ВРЕМЕННО
+    "maxHours": 8,  # ВРЕМЕННО
     "maxGuests": 6,
     "weekdayPrice": 1500,
     "weekendPrice": 1800,

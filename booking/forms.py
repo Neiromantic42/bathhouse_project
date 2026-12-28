@@ -7,7 +7,7 @@ from django.db.models import F
 
 from .config import BOOKING
 from .models import Booking, BookingLock, ClosedDate, Extra
-from .services import bath_now, calculate_total
+from .services import bath_now, calculate_total, get_preparation_time
 
 
 class BookingForm(forms.ModelForm):
@@ -42,8 +42,10 @@ class BookingForm(forms.ModelForm):
         if date is None or time is None or duration is None:
             return data
         start = datetime.combine(date, datetime.min.time()) + timedelta(hours=time)
-        if start <= bath_now():
-            raise forms.ValidationError("Это время уже прошло.")
+        if start < bath_now() + timedelta(hours=get_preparation_time(date)):
+            raise forms.ValidationError(
+                "До начала бронирования должно оставаться время на подготовку бани."
+            )
         last = (start + timedelta(hours=duration, seconds=-1)).date()
         if ClosedDate.objects.filter(date__range=(date, last)).exists():
             raise forms.ValidationError("Эта дата недоступна.")

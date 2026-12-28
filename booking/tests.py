@@ -1,4 +1,4 @@
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from unittest.mock import patch
 
 from django.contrib.auth.models import User
@@ -66,3 +66,94 @@ class BookingTests(TestCase):
         self.assertEqual(Booking.objects.get().status, "confirmed")
         self.assertIn("подтверждена", mail.outbox[-1].body)
         self.assertEqual(self.client.get(reverse("admin:booking_booking_add")).status_code, 200)
+
+    def test_booking_page_loads(self):
+        response = self.client.get(reverse("booking:page"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "booking/booking.html")
+
+    def test_booking_page_contains_form_elements(self):
+        response = self.client.get(reverse("booking:page"))
+
+        self.assertEqual(response.status_code, 200)
+
+        for element in (
+                'id="bk-form"',
+                'name="name"',
+                'name="phone"',
+                'name="email"',
+                'name="date"',
+                'name="time"',
+                'name="duration"',
+                'name="guests"',
+                'name="broom"',
+                'name="tea"',
+                'name="comment"',
+                'id="bk-cal"',
+                'id="bk-days"',
+                'id="bk-sum"',
+                'id="bk-config"',
+        ):
+            self.assertContains(response, element)
+
+    def test_booking_page_config(self):
+        import json
+        from django.utils.html import strip_tags
+
+        response = self.client.get(reverse("booking:page"))
+        self.assertEqual(response.status_code, 200)
+
+        from html.parser import HTMLParser
+
+        class ConfigParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.found = False
+                self.content = ""
+
+            def handle_starttag(self, tag, attrs):
+                if tag == "script" and ("id", "bk-config") in attrs:
+                    self.found = True
+
+            def handle_data(self, data):
+                if self.found:
+                    self.content += data
+
+            def handle_endtag(self, tag):
+                if tag == "script" and self.found:
+                    self.found = False
+
+        parser = ConfigParser()
+        parser.feed(response.content.decode())
+
+        config = json.loads(parser.content)
+
+        self.assertEqual(config["timeZone"], "Europe/Moscow")
+        self.assertEqual(config["summerPreparation"], 2)
+        self.assertEqual(config["winterPreparation"], 3)
+        self.assertEqual(config["buffer"], 2)
+        self.assertEqual(config["minHours"], 2)
+        self.assertEqual(config["maxHours"], 8)
+        self.assertEqual(config["maxGuests"], 6)
+        self.assertIn("apiUrl", config)
+        self.assertIn("brooms", config)
+        self.assertIn("teas", config)
+
+    @patch("booking.forms.bath_now")
+    def test_summer_preparation(self, mock_now):
+        mock_now.return_value = datetime(2027, 7, 10, 20, 0)
+
+        self.day = date(2027, 7, 10)
+
+        self.assertEqual(self.send(time=21).status_code, 400)
+        self.assertEqual(self.send(time=22).status_code, 201)
+
+    @patch("booking.forms.bath_now")
+    def test_winter_preparation(self, mock_now):
+        mock_now.return_value = datetime(2027, 1, 10, 20, 0)
+
+        self.day = date(2027, 1, 10)
+
+        self.assertEqual(self.send(time=22).status_code, 400)
+        self.assertEqual(self.send(time=23).status_code, 201)

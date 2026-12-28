@@ -1,4 +1,3 @@
-
 import json
 import logging
 import urllib.request
@@ -48,6 +47,16 @@ def get_buffer(date):
     return 2
 
 
+def get_preparation_time(date):
+    """Возвращает минимальное время подготовки перед бронированием."""
+    current = (date.month, date.day)
+
+    if (4, 15) <= current <= (10, 15):
+        return BOOKING["summerPreparation"]
+
+    return BOOKING["winterPreparation"]
+
+
 def has_conflict(booking):
     """
     Проверяет, пересекается ли бронирование с другими заявками.
@@ -80,7 +89,7 @@ def has_conflict(booking):
     )
 
     for other in others.exclude(
-        status=Booking.CANCELLED
+            status=Booking.CANCELLED
     ).exclude(pk=booking.pk):
 
         other_start = other.date.toordinal() * 24 + other.start_hour
@@ -123,9 +132,9 @@ def calculate_total(date, duration, extras):
         Итоговую предварительную стоимость в рублях.
     """
     weekend = (
-        date.weekday() >= 5
-        or f"{date:%m-%d}" in BOOKING["holidays"]
-        or Holiday.objects.filter(date=date).exists()
+            date.weekday() >= 5
+            or f"{date:%m-%d}" in BOOKING["holidays"]
+            or Holiday.objects.filter(date=date).exists()
     )
 
     rate = BOOKING["weekendPrice" if weekend else "weekdayPrice"]
@@ -169,29 +178,31 @@ def describe(b):
 def email_client(b):
     """
     Отправляет клиенту письмо об изменении статуса бронирования.
-
-    Содержание письма зависит от статуса заявки:
-        NEW — заявка получена и ожидает подтверждения;
-        CONFIRMED — бронирование подтверждено;
-        CANCELLED — бронирование отменено.
-
-    Аргументы:
-        b: объект Booking.
-
-    Возвращает:
-        True — письмо отправлено.
-        False — при отправке произошла ошибка.
     """
+
     heading = {
         Booking.NEW: "Мы получили вашу заявку. Она ожидает подтверждения администратором.",
         Booking.CONFIRMED: "Ваша бронь подтверждена.",
         Booking.CANCELLED: "Ваша бронь отменена.",
     }[b.status]
 
+    message = f"{heading}\n\n{describe(b)}"
+
+    if b.status == Booking.NEW:
+        message += (
+            "\n\nРеквизиты для предоплаты:\n"
+            "Получатель: Александр Т.\n"
+            "Банк: Т-Банк\n"
+            "Перевод через СБП по номеру телефона:\n"
+            "+7 (939) 316-96-66\n\n"
+            "После оплаты дождитесь подтверждения бронирования "
+            "администратором."
+        )
+
     try:
         send_mail(
             "Бронирование бани",
-            f"{heading}\n\n{describe(b)}",
+            message,
             None,
             [b.email],
         )
@@ -235,7 +246,9 @@ def notify_admin(b):
         if recipients:
             send_mail(
                 "Новая заявка на баню",
-                text,
+                f"{text}\n\n"
+                f"Открыть заявку в админке:\n"
+                f"https://banya-laishevo.ru/admin/booking/booking/{b.pk}/change/",
                 None,
                 recipients,
             )

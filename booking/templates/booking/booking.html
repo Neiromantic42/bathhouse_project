@@ -1,62 +1,82 @@
 {% load static %}<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Бронирование бани</title>
-  <link rel="stylesheet" href="{% static 'booking/css/booking.css' %}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Бронирование бани</title>
+    <link rel="stylesheet" href="{% static 'booking/css/booking.css' %}">
 </head>
 <!-- Чтобы заменить фон, поменяйте путь в --bk-bg -->
 <body class="bk" style="--bk-bg: url('{% static 'booking/img/oak-leaves.jpg' %}')">
 <main class="bk-wrap">
-  <h1>Бронирование бани</h1>
-  <p class="bk-lead">Выберите дату и время, оставьте контакты. Бронь действует только после подтверждения администратором.</p>
-  {% if booking.demo %}<p class="bk-note">Демонстрационный режим: занятое время показано для примера, это не настоящие брони.</p>{% endif %}
+    <a class="bk-home-btn" href="{% url 'home' %}">
+        <span aria-hidden="true">←</span> Назад на главную
+    </a>
+    <h1>Бронирование бани</h1>
+    <p class="bk-lead">Выберите дату и время, оставьте контакты. Бронь действует только после подтверждения
+        администратором.</p>
+    {% if booking.demo %}<p class="bk-note">Демонстрационный режим: занятое время показано для примера, это не настоящие
+        брони.</p>{% endif %}
 
-  <form id="bk-form" class="bk-panel" method="post" novalidate>
-    {% csrf_token %}
-    <label>Ваше имя *<input name="name" autocomplete="name" required></label>
-    <label>Телефон *<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></label>
-    <label>Email *<input name="email" type="email" autocomplete="email" placeholder="name@example.ru" required></label>
+    <form id="bk-form" class="bk-panel" method="post" novalidate>
+        {% csrf_token %}
+        <label>Ваше имя *<input name="name" autocomplete="name" required></label>
+        <label>Телефон *<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"
+                               required></label>
+        <label>Email *<input name="email" type="email" autocomplete="email" placeholder="name@example.ru"
+                             required></label>
 
-    <div class="bk-row">
-      <div class="bk-date">
-        <span id="bk-date-label">Дата посещения *</span>
-        <button type="button" id="bk-date-field" class="bk-field" aria-expanded="false" aria-describedby="bk-date-label">Выберите дату</button>
-        <input type="hidden" name="date">
-        <div class="bk-cal" id="bk-cal" hidden>
-          <div class="bk-cal-head">
-            <button type="button" id="bk-prev" aria-label="Предыдущий месяц">‹</button>
-            <strong id="bk-month" aria-live="polite"></strong>
-            <button type="button" id="bk-next" aria-label="Следующий месяц">›</button>
-          </div>
-          <div class="bk-grid bk-week"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
-          <div class="bk-grid" id="bk-days"></div>
+        <div class="bk-row">
+            <div class="bk-date">
+                <span id="bk-date-label">Дата посещения *</span>
+                <button type="button" id="bk-date-field" class="bk-field" aria-expanded="false"
+                        aria-describedby="bk-date-label">Выберите дату
+                </button>
+                <input type="hidden" name="date">
+                <div class="bk-cal" id="bk-cal" hidden>
+                    <div class="bk-cal-head">
+                        <button type="button" id="bk-prev" aria-label="Предыдущий месяц">‹</button>
+                        <strong id="bk-month" aria-live="polite"></strong>
+                        <button type="button" id="bk-next" aria-label="Следующий месяц">›</button>
+                    </div>
+                    <div class="bk-grid bk-week">
+                        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+                    </div>
+                    <div class="bk-grid" id="bk-days"></div>
+                </div>
+            </div>
+            <label>Время начала *<select name="time" id="bk-time" disabled>
+                <option value="">Сначала дата</option>
+            </select></label>
         </div>
-      </div>
-      <label>Время начала *<select name="time" id="bk-time" disabled><option value="">Сначала дата</option></select></label>
-    </div>
-    <p id="bk-status" role="status"></p>
-    <button type="button" id="bk-retry" hidden>Повторить загрузку</button>
+        <p id="bk-status" role="status"></p>
+        <button type="button" id="bk-retry" hidden>Повторить загрузку</button>
 
-    <div class="bk-row">
-      <label>Продолжительность *<select name="duration" id="bk-duration"></select></label>
-      <label>Количество гостей *<select name="guests" id="bk-guests"></select></label>
-    </div>
-    <div class="bk-row">
-      <label>Веники<select name="broom" data-extra="brooms"><option value="">Не нужны</option></select></label>
-      <label>Чай<select name="tea" data-extra="teas"><option value="">Не нужен</option></select></label>
-    </div>
-    <label>Комментарий или пожелания<textarea name="comment" rows="3"></textarea></label>
+        <div class="bk-row">
+            <label>Продолжительность *<select name="duration" id="bk-duration"></select></label>
+            <label>Количество гостей *<select name="guests" id="bk-guests"></select></label>
+        </div>
+        <div class="bk-row">
+            <label>Веники<select name="broom" data-extra="brooms">
+                <option value="">Не нужны</option>
+            </select></label>
+            <label>Чай<select name="tea" data-extra="teas">
+                <option value="">Не нужен</option>
+            </select></label>
+        </div>
+        <label>Комментарий или пожелания<textarea name="comment" rows="3"></textarea></label>
 
-    <section class="bk-total" aria-live="polite">
-      <h2>Предварительная стоимость</h2>
-      <p id="bk-sum">Выберите дату</p>
-      <p id="bk-detail"></p>
-    </section>
-    <p id="bk-message" role="alert"></p>
-    <button class="bk-submit">Отправить заявку</button>
-  </form>
+        <section class="bk-total" aria-live="polite">
+            <h2>Предварительная стоимость</h2>
+            <p id="bk-sum">Выберите дату</p>
+            <p id="bk-detail"></p>
+        </section>
+        <p id="bk-message" role="alert"></p>
+        <button class="bk-submit">Отправить заявку</button>
+    </form>
+    <a class="bk-home-btn bk-home-btn--bottom" href="{% url 'home' %}">
+        <span aria-hidden="true">←</span> Вернуться на главную
+    </a>
 </main>
 {{ booking|json_script:"bk-config" }}
 <script src="{% static 'booking/js/booking.js' %}"></script>

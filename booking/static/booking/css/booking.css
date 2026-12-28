@@ -37,6 +37,17 @@
     font-size: clamp(2rem, 7vw, 3rem);
     line-height: 1.15;
     margin: 0 0 12px;
+    text-align: center;
+}
+
+/* Подзаголовок страницы бронирования */
+.bk-lead {
+    max-width: 560px;
+    margin: 0 auto 24px;
+    text-align: center;
+    line-height: 1.6;
+    text-wrap: balance;
+    opacity: .9;
 }
 
 .bk-note {
@@ -199,5 +210,54 @@
 @media (max-width: 480px) {
     .bk-row {
         grid-template-columns:minmax(0, 1fr);
+    }
+}
+
+/* ===== Верхняя кнопка возврата на главную ===== */
+.bk-home-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    min-height: 44px;
+    margin-bottom: 22px;
+    padding: .6rem 1.2rem;
+    border: 1px solid rgba(217, 164, 65, .5);
+    border-radius: 999px;
+    background: rgba(28, 13, 5, .65);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background .25s, border-color .25s;
+}
+
+.bk-home-btn:hover {
+    background: rgba(217, 164, 65, .15);
+    border-color: var(--gold);
+}
+
+/* На смартфонах — широкая кнопка */
+@media (max-width: 640px) {
+    .bk-home-btn:not(.bk-home-btn--bottom) {
+        width: 100%;
+        min-height: 52px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        background: linear-gradient(rgba(217, 164, 65, .16), rgba(197, 140, 43, .08));
+        border-color: rgba(217, 164, 65, .65);
+    }
+}
+
+.bk-home-btn--bottom {
+    display: flex;
+    width: fit-content;
+    margin: 24px auto 0;
+}
+
+/* Верхняя кнопка на десктопе — ширина блока бронирования */
+@media (min-width: 641px) {
+    .bk-home-btn:not(.bk-home-btn--bottom) {
+        width: 100%;
     }
 }

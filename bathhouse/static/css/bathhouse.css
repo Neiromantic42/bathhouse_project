@@ -650,8 +650,8 @@ h3 {
 
     .nav {
         position: fixed;
-        inset: var(--header-h) 0 auto 0;
-        background: rgba(33, 25, 20, .97);
+        inset: var(--header-h) 0 0 0;
+        background: var(--c-dark);
         padding: 1rem 1.25rem 1.8rem;
         display: none;
         max-height: calc(100vh - var(--header-h));
@@ -669,15 +669,37 @@ h3 {
 
     .nav__list a {
         display: block;
-        padding: .9rem 0;
+        padding: clamp(.9rem, 2.6vh, 1.6rem) 0;
         border-bottom: 1px solid rgba(169, 155, 137, .2);
         font-size: 1.05rem
     }
 
     .nav__mobile-cta {
         display: grid;
-        gap: 1rem;
-        margin-top: 1.4rem
+        gap: 2.8rem;
+        margin-top: clamp(1.4rem, 5vh, 3.5rem);
+    }
+
+    /* ===== Кнопка онлайн-бронирования в мобильном меню ===== */
+    .nav__booking-btn {
+        min-height: 60px;
+        padding: .65rem 1rem;
+    }
+
+    /* Расположение текста кнопки в два ряда */
+    .nav__booking-btn-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+    /* Поясняющая подпись под основным текстом */
+    .nav__booking-btn-caption {
+        font-size: .72rem;
+        font-weight: 500;
+        opacity: .85;
     }
 
     .about__grid, .contacts {
@@ -702,6 +724,27 @@ h3 {
    АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА (экраны шириной до 640px)
    ========================================================================== */
 @media (max-width: 640px) {
+
+
+    .hero__buttons .hero__booking-btn {
+        width: 100%;
+        min-height: 68px;
+        padding: .7rem 1rem;
+        gap: 10px;
+    }
+
+    .hero__booking-btn .btn__icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .hero__booking-btn-title {
+        font-size: 1rem;
+    }
+
+    .hero__booking-btn-caption {
+        font-size: .72rem;
+    }
 
     /* Подзаголовок на главном экране */
     .hero__subtitle {
@@ -1336,21 +1379,48 @@ h3 {
 }
 
 
-/* ===== Кнопки — мобильная версия первый блок не шапка ===== */
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ: кнопка онлайн-бронирования ===== */
 @media (max-width: 640px) {
-
-    .hero__buttons .btn {
-        /* Общие настройки мобильных кнопок */
+    .hero__buttons .hero__booking-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 68px;
+        padding: .7rem 1rem;
+        gap: 10px;
+        box-sizing: border-box;
+        text-align: center;
+        white-space: normal;
     }
 
-    .hero__buttons .btn--primary {
-        /* Кнопка «Забронировать» */
+    .hero__booking-btn .btn__icon {
+        width: 22px;
+        height: 22px;
+        margin: 0;
+        flex-shrink: 0;
     }
 
-    .hero__buttons .btn--ghost {
-        /* Кнопка «Познакомиться с баней» */
+    .hero__booking-btn-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        line-height: 1.2;
     }
 
+    .hero__booking-btn-title {
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .hero__booking-btn-caption {
+        font-size: .72rem;
+        font-weight: 500;
+        opacity: .85;
+        line-height: 1.25;
+    }
 }
 
 
@@ -1503,6 +1573,57 @@ h3 {
         font-size: 1.05rem;
         line-height: 1.65;
     }
+
+    /* ===== ДЕСКТОП: кнопка онлайн-бронирования ===== */
+    .hero__buttons .hero__booking-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 66px;
+        padding: .65rem 1.6rem;
+        box-sizing: border-box;
+        text-align: center;
+        white-space: normal;
+        border: 1px solid rgba(214, 164, 95, .65);
+        background: rgba(33, 25, 20, .6);
+        color: var(--c-text);
+    }
+
+    .hero__booking-btn .btn__icon {
+        width: 23px;
+        height: 23px;
+        margin: 0;
+        flex-shrink: 0;
+        color: #E3AE6B;
+    }
+
+    .hero__buttons .hero__booking-btn:hover {
+        background: rgba(33, 25, 20, .85);
+        border-color: #E3AE6B;
+    }
+
+    .hero__booking-btn-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        line-height: 1.2;
+    }
+
+    .hero__booking-btn-title {
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .hero__booking-btn-caption {
+        font-size: .73rem;
+        font-weight: 500;
+        opacity: .85;
+        line-height: 1.25;
+    }
+
 }
 
 
@@ -2133,5 +2254,118 @@ html {
 
     .nav__list a {
         white-space: nowrap;
+    }
+}
+
+/* ===== Кнопка связи и бронирования — ДЕСКТОП ===== */
+@media (min-width: 641px) {
+    .hero__contact-btn {
+        --w: min(100%, 22rem);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex: 0 0 auto;
+        width: var(--w);
+        margin-right: calc(100% - var(--w)); /* Переносит кнопку на отдельную строку */
+        min-height: 60px;
+        padding: .65rem 1.4rem;
+        border: 1px solid rgba(214, 164, 95, .65);
+        border-radius: 999px;
+        background: rgba(33, 25, 20, .6);
+        color: var(--c-text);
+        transition: background .25s, border-color .25s;
+    }
+
+    /* Подсветка кнопки при наведении */
+    .hero__contact-btn:hover {
+        background: rgba(33, 25, 20, .85);
+        border-color: #E3AE6B;
+    }
+
+    /* Иконка сообщения */
+    .hero__contact-icon {
+        width: 23px;
+        height: 23px;
+        flex-shrink: 0;
+        color: #E3AE6B;
+    }
+
+    /* Расположение текста в два ряда */
+    .hero__contact-btn-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+    /* Основной текст кнопки */
+    .hero__contact-btn-title {
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    /* Мелкая поясняющая подпись */
+    .hero__contact-btn-caption {
+        font-size: .73rem;
+        font-weight: 500;
+        opacity: .85;
+    }
+}
+
+
+/* ===== Кнопка связи и бронирования — СМАРТФОНЫ ===== */
+@media (max-width: 640px) {
+    .hero__contact-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 68px;
+        padding: .7rem 1rem;
+        border: 1px solid rgba(214, 164, 95, .65);
+        border-radius: 999px;
+        background: rgba(33, 25, 20, .6);
+        color: var(--c-text);
+    }
+
+    /* Иконка сообщения */
+    .hero__contact-icon {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        color: #E3AE6B;
+    }
+
+    /* Расположение текста в два ряда */
+    .hero__contact-btn-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+    /* Основной текст кнопки */
+    .hero__contact-btn-title {
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    /* Мелкая поясняющая подпись */
+    .hero__contact-btn-caption {
+        font-size: .72rem;
+        font-weight: 500;
+        opacity: .85;
+    }
+}
+
+/* Десктоп и широкие экраны: три кнопки в один ряд */
+@media (min-width: 961px) {
+    .hero__contact-btn {
+        width: auto;
+        margin-right: 0;
     }
 }
